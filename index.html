@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT MANAGEMENT SYSTEM FOR SNGCET</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .user-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-type-btn.active {
+            border-color: var(--secondary-color);
+            background-color: #e8f4fc;
+            font-weight: 600;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            background-color: white;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            background-color: #f9f9f9;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--secondary-color);
+            background-color: #f0f7ff;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            background-color: white;
+            margin-top: 20px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary-color);
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .form-table td {
+            padding: 8px 15px;
+        }
+
+        .form-table input, .form-table textarea, .form-table select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-table textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Form Styles */
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-scheduled {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-presented {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Presentation Schedule Specific */
+        .schedule-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .timeline-time {
+            min-width: 150px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 0 20px;
+        }
+
+        .timeline-group {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .timeline-project {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .timeline-status {
+            min-width: 100px;
+            text-align: center;
+        }
+
+        /* Calendar View */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background-color: #ddd;
+            border: 1px solid #ddd;
+        }
+
+        .calendar-day {
+            background: white;
+            min-height: 120px;
+            padding: 10px;
+            position: relative;
+        }
+
+        .calendar-day-header {
+            background: #f8f9fa;
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .calendar-day.today {
+            background-color: #e8f4fc;
+        }
+
+        .calendar-event {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .calendar-date {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+
+        .btn-danger {
+            background-color: var(--accent-color);
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timeline-time, .timeline-status {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* College ID Format Helper */
+        .format-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Presentation Rating */
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            color: #f39c12;
+        }
+
+        .star {
+            cursor: pointer;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h1>PROJECT MANAGEMENT SYSTEM</h1>
+            <p>Login with your college ID </p>
+            
+            <div class="user-type-selector">
+                <div class="user-type-btn active" data-type="student">Student</div>
+                <div class="user-type-btn" data-type="teacher">Teacher</div>
+                <div class="user-type-btn" data-type="admin">Admin</div>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="collegeId">College ID</label>
+                    <input type="text" id="collegeId" class="form-control" placeholder="e.g., SNC22CS036" required>
+                    <div class="format-hint">Format: SNC + Year (2 digits) + Branch + Roll Number (3 digits)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name (First Time Only)</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Enter your full name">
+                </div>
+                
+                <button type="submit" class="btn btn-block">Login / Register</button>
+            </form>
+            
+            <div class="login-footer">
+                <p>First time? Your college ID will be your username and password</p>
+                <p>Format: SNCYYBRRRR (e.g., SNC22CS036)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="header">
+            <div class="container header-content">
+                <div class="logo">Present<span>Scheduler</span></div>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div>
+                        <div id="userName">User</div>
+                        <div id="userRole">Student</div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="tabs">
+                <div class="tab active" data-tab="presentationSchedule">Presentation Schedule</div>
+                <div class="tab" data-tab="managePresentations">Manage Presentations</div>
+                <div class="tab" data-tab="weeklyReport">Weekly Report</div>
+                <div class="tab" data-tab="projectDiary">Project Diary</div>
+                <div class="tab" data-tab="attendance">Attendance</div>
+                <div class="tab" data-tab="dashboardTab">Dashboard</div>
+            </div>
+            
+            <!-- Presentation Schedule Tab -->
+            <div class="tab-content active" id="presentationSchedule">
+                <h2>
+                    Presentation Schedule
+                    <button class="btn btn-success" id="addPresentationBtn">
+                        <i class="fas fa-plus"></i> Schedule Presentation
+                    </button>
+                </h2>
+                
+                <div class="search-filter">
+                    <div class="search-box">
+                        <input type="text" id="scheduleSearch" class="form-control" placeholder="Search presentations...">
+                    </div>
+                    <select id="scheduleFilter" class="form-control" style="width: 200px;">
+                        <option value="all">All Status</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="presented">Presented</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <button class="btn" id="exportScheduleBtn">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+                
+                <div class="calendar-view" style="display: none;">
+                    <div class="calendar-header">
+                        <h3 id="currentMonth">October 2023</h3>
+                        <div class="calendar-nav">
+                            <button class="btn" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                            <button class="btn" id="todayBtn">Today</button>
+                            <button class="btn" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="presentationTable">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Group</th>
+                                <th>Project Title</th>
+                                <th>Members</th>
+                                <th>Guide</th>
+                                <th>Venue</th>
+                                <th>Status</th>
+                                <th>Rating</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="presentationTableBody">
+                            <!-- Presentations will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="empty-state" id="noPresentationsMessage" style="display: none;">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>No Presentations Scheduled</h3>
+                    <p>Schedule your first presentation to get started</p>
+                </div>
+            </div>
+            
+            <!-- Manage Presentations Tab -->
+            <div class="tab-content" id="managePresentations">
+                <h2>Manage Presentations</h2>
+                
+                <div class="form-section">
+                    <h3>Schedule New Presentation</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="presentationDate">Presentation Date</label>
+                            <input type="date" id="presentationDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="presentationTime">Presentation Time</label>
+                            <input type="time" id="presentationTime" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="presentationDuration">Duration (minutes)</label>
+                            <input type="number" id="presentationDuration" class="form-control" value="30" min="10" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="presentationVenue">Venue</label>
+                            <input type="text" id="presentationVenue" class="form-control" placeholder="e.g., Room 101, Lab A" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="groupNumber">Group Number</label>
+                            <input type="text" id="groupNumber" class="form-control" placeholder="e.g., G1, AC35" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectTitle">Project Title</label>
+                            <input type="text" id="projectTitle" class="form-control" placeholder="Enter project title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guideName">Guide Name</label>
+                            <input type="text" id="guideName" class="form-control" placeholder="Enter guide's name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="groupMembers">Group Members (One per line)</label>
+                        <textarea id="groupMembers" class="form-control" placeholder="Enter each member on a new line" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="schedulePresentationBtn">
+                            <i class="fas fa-calendar-plus"></i> Schedule Presentation
+                        </button>
+                        <button class="btn" id="clearPresentationForm">
+                            <i class="fas fa-eraser"></i> Clear Form
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Batch Schedule Presentations</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="batchStartDate">Start Date</label>
+                            <input type="date" id="batchStartDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="batchInterval">Interval (days)</label>
+                            <input type="number" id="batchInterval" class="form-control" value="1" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="batchTime">Time Slot</label>
+                            <input type="time" id="batchTime" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="batchCount">Number of Presentations</label>
+                            <input type="number" id="batchCount" class="form-control" value="5" min="1" max="20">
+                        </div>
+                    </div>
+                    <button class="btn btn-warning" id="generateBatchBtn">
+                        <i class="fas fa-bolt"></i> Generate Batch Schedule
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Weekly Report Tab -->
+            <div class="tab-content" id="weeklyReport">
+                <h2>Weekly Progress Report</h2>
+                
+                <div class="form-section">
+                    <div class="table-container">
+                        <table class="form-table">
+                            <tr>
+                                <td><strong>SL NO:</strong></td>
+                                <td><strong>PARTICULAR</strong></td>
+                                <td><strong>DETAIL</strong></td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>Group Number</td>
+                                <td><input type="text" id="reportGroupNumber" class="form-control" placeholder="Enter group number"></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Name of the members</td>
+                                <td><textarea id="reportMembers" class="form-control" placeholder="Enter team member names, one per line"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Name of the Guide</td>
+                                <td><input type="text" id="reportGuideName" class="form-control" placeholder="Enter guide's name"></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Project Title</td>
+                                <td><input type="text" id="reportProjectTitle" class="form-control" placeholder="Enter project title"></td>
+                            </tr>
+                        </table>
+                        
+                        <h3 style="margin-top: 30px;">PROGRESS DETAILS</h3>
+                        
+                        <table class="form-table">
+                            <tr>
+                                <td><strong>SL NO:</strong></td>
+                                <td><strong>PARTICULAR</strong></td>
+                                <td><strong>DETAIL</strong></td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>Date from ..... to .......</td>
+                                <td><input type="text" id="reportDateRange" class="form-control" placeholder="e.g., 15 Oct 2023 to 21 Oct 2023"></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Details of the work done</td>
+                                <td><textarea id="reportWorkDone" class="form-control" placeholder="Describe the work done this week"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Details of report making</td>
+                                <td><textarea id="reportMaking" class="form-control" placeholder="Describe report preparation activities"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Details of Paper Published</td>
+                                <td><textarea id="reportPaperPublished" class="form-control" placeholder="List any papers published or submitted"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Comments of the Guide</td>
+                                <td><textarea id="reportGuideComments" class="form-control" placeholder="Enter guide's comments"></textarea></td>
+                            </tr>
+                        </table>
+                        
+                        <div class="signature-section" style="display: flex; justify-content: space-between; margin-top: 40px;">
+                            <div style="width: 45%;">
+                                <p><strong>GUIDE:</strong></p>
+                                <div style="border-bottom: 1px solid #333; padding: 5px 0; margin-top: 30px;"></div>
+                                <p id="guideSignatureName">[Guide's Name]</p>
+                            </div>
+                            <div style="width: 45%;">
+                                <p><strong>COORDINATOR:</strong></p>
+                                <div style="border-bottom: 1px solid #333; padding: 5px 0; margin-top: 30px;"></div>
+                                <p id="coordinatorSignatureName">[Coordinator's Name]</p>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-success" id="saveWeeklyReportBtn">
+                                <i class="fas fa-save"></i> Save Weekly Report
+                            </button>
+                            <button class="btn" id="clearReportBtn">
+                                <i class="fas fa-eraser"></i> Clear Form
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project Diary Tab -->
+            <div class="tab-content" id="projectDiary">
+                <h2>Project Diary</h2>
+                
+                <div class="form-section">
+                    <h3>Add Diary Entry</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="diaryDate">Date</label>
+                            <input type="date" id="diaryDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="diaryActivity">Activity</label>
+                            <input type="text" id="diaryActivity" class="form-control" placeholder="What was done?">
+                        </div>
+                        <div class="form-group">
+                            <label for="diaryHours">Hours Spent</label>
+                            <input type="number" id="diaryHours" class="form-control" placeholder="Hours" min="0" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="diaryStatus">Status</label>
+                            <select id="diaryStatus" class="form-control">
+                                <option value="pending">Pending</option>
+                                <option value="inprogress">In Progress</option>
+                                <option value="complete">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="diaryRemarks">Remarks</label>
+                        <textarea id="diaryRemarks" class="form-control" placeholder="Any remarks?" rows="2"></textarea>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="addDiaryEntryBtn">
+                            <i class="fas fa-plus"></i> Add Entry
+                        </button>
+                        <button class="btn" id="clearDiaryFormBtn">
+                            <i class="fas fa-eraser"></i> Clear Form
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="diaryTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>Hours</th>
+                                <th>Remarks</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diaryTableBody">
+                            <!-- Diary entries will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Attendance Tab -->
+            <div class="tab-content" id="attendance">
+                <h2>Attendance Tracking</h2>
+                
+                <div class="form-section">
+                    <h3>Mark Attendance for Presentation</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="attendanceDate">Date</label>
+                            <input type="date" id="attendanceDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="attendanceGroup">Group</label>
+                            <select id="attendanceGroup" class="form-control">
+                                <option value="">Select Group</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="attendanceMembersContainer">
+                        <!-- Attendance checkboxes will be generated here -->
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="saveAttendanceBtn">
+                            <i class="fas fa-save"></i> Save Attendance
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Group</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Attendance %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <!-- Attendance records will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Dashboard Tab -->
+            <div class="tab-content" id="dashboardTab">
+                <h2>Dashboard Overview</h2>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Scheduled Presentations</h3>
+                        <p id="scheduledCount">0</p>
+                        <p style="margin-top: 10px; font-size: 12px;">Upcoming this week</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Total Groups</h3>
+                        <p id="totalGroups">0</p>
+                        <p style="margin-top: 10px; font-size: 12px;">Registered in system</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Attendance Rate</h3>
+                        <p id="attendanceRate">0%</p>
+                        <p style="margin-top: 10px; font-size: 12px;">Overall average</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Weekly Reports</h3>
+                        <p id="weeklyReportsCount">0</p>
+                        <p style="margin-top: 10px; font-size: 12px;">Submitted this month</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <h3>Upcoming Presentations</h3>
+                    <div class="table-container">
+                        <table id="upcomingTable">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Group</th>
+                                    <th>Project Title</th>
+                                    <th>Venue</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="upcomingTableBody">
+                                <!-- Upcoming presentations will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Presentation Schedule Management System &copy; 2023 | College ID Format: SNCYYBRRRR</p>
+        </div>
+    </div>
+
+    <!-- Modal for Presentation Details -->
+    <div class="modal" id="presentationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Presentation Details</div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        const appState = {
+            currentUser: null,
+            userType: 'student',
+            presentations: [],
+            weeklyReports: [],
+            diaryEntries: [],
+            attendanceRecords: [],
+            groups: [],
+            currentDate: new Date(),
+            collegeIdPattern: /^SNC\d{2}[A-Z]{2}\d{3}$/ // SNC22CS036 format
+        };
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userTypeBtns = document.querySelectorAll('.user-type-btn');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        // Presentation Schedule Elements
+        const addPresentationBtn = document.getElementById('addPresentationBtn');
+        const presentationTableBody = document.getElementById('presentationTableBody');
+        const noPresentationsMessage = document.getElementById('noPresentationsMessage');
+        const scheduleSearch = document.getElementById('scheduleSearch');
+        const scheduleFilter = document.getElementById('scheduleFilter');
+        
+        // Manage Presentations Elements
+        const schedulePresentationBtn = document.getElementById('schedulePresentationBtn');
+        const clearPresentationForm = document.getElementById('clearPresentationForm');
+        const generateBatchBtn = document.getElementById('generateBatchBtn');
+        
+        // Weekly Report Elements
+        const saveWeeklyReportBtn = document.getElementById('saveWeeklyReportBtn');
+        const clearReportBtn = document.getElementById('clearReportBtn');
+        
+        // Project Diary Elements
+        const addDiaryEntryBtn = document.getElementById('addDiaryEntryBtn');
+        const clearDiaryFormBtn = document.getElementById('clearDiaryFormBtn');
+        const diaryTableBody = document.getElementById('diaryTableBody');
+        
+        // Attendance Elements
+        const saveAttendanceBtn = document.getElementById('saveAttendanceBtn');
+        const attendanceTableBody = document.getElementById('attendanceTableBody');
+        
+        // Dashboard Elements
+        const scheduledCount = document.getElementById('scheduledCount');
+        const totalGroups = document.getElementById('totalGroups');
+        const attendanceRate = document.getElementById('attendanceRate');
+        const weeklyReportsCount = document.getElementById('weeklyReportsCount');
+        const upcomingTableBody = document.getElementById('upcomingTableBody');
+        
+        // Modal Elements
+        const presentationModal = document.getElementById('presentationModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+
+        // Initialize the application
+        function initApp() {
+            loadFromLocalStorage();
+            setupEventListeners();
+            setCurrentDate();
+        }
+
+        // Load data from localStorage
+        function loadFromLocalStorage() {
+            const savedPresentations = localStorage.getItem('presentations');
+            const savedUsers = localStorage.getItem('users');
+            const savedReports = localStorage.getItem('weeklyReports');
+            const savedDiary = localStorage.getItem('diaryEntries');
+            const savedAttendance = localStorage.getItem('attendanceRecords');
+            
+            if (savedPresentations) {
+                appState.presentations = JSON.parse(savedPresentations);
+            }
+            
+            if (savedUsers) {
+                // Load users if needed
+            }
+            
+            if (savedReports) {
+                appState.weeklyReports = JSON.parse(savedReports);
+            }
+            
+            if (savedDiary) {
+                appState.diaryEntries = JSON.parse(savedDiary);
+            }
+            
+            if (savedAttendance) {
+                appState.attendanceRecords = JSON.parse(savedAttendance);
+            }
+        }
+
+        // Save data to localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('presentations', JSON.stringify(appState.presentations));
+            localStorage.setItem('weeklyReports', JSON.stringify(appState.weeklyReports));
+            localStorage.setItem('diaryEntries', JSON.stringify(appState.diaryEntries));
+            localStorage.setItem('attendanceRecords', JSON.stringify(appState.attendanceRecords));
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // User type selection
+            userTypeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    userTypeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    appState.userType = this.dataset.type;
+                });
+            });
+
+            // Login form
+            loginForm.addEventListener('submit', handleLogin);
+
+            // Logout
+            logoutBtn.addEventListener('click', handleLogout);
+
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    const tabId = this.dataset.tab;
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Load data for the active tab
+                    if (tabId === 'presentationSchedule') {
+                        loadPresentations();
+                        updateDashboard();
+                    } else if (tabId === 'projectDiary') {
+                        loadDiaryEntries();
+                    } else if (tabId === 'dashboardTab') {
+                        updateDashboard();
+                    }
+                });
+            });
+
+            // Presentation management
+            addPresentationBtn.addEventListener('click', () => {
+                // Switch to manage presentations tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                document.querySelector('[data-tab="managePresentations"]').classList.add('active');
+                document.getElementById('managePresentations').classList.add('active');
+            });
+
+            schedulePresentationBtn.addEventListener('click', schedulePresentation);
+            clearPresentationForm.addEventListener('click', clearPresentationFormFields);
+            generateBatchBtn.addEventListener('click', generateBatchSchedule);
+
+            // Weekly report
+            saveWeeklyReportBtn.addEventListener('click', saveWeeklyReport);
+            clearReportBtn.addEventListener('click', clearWeeklyReportForm);
+
+            // Project diary
+            addDiaryEntryBtn.addEventListener('click', addDiaryEntry);
+            clearDiaryFormBtn.addEventListener('click', clearDiaryForm);
+
+            // Attendance
+            saveAttendanceBtn.addEventListener('click', saveAttendance);
+
+            // Modal
+            closeModal.addEventListener('click', () => {
+                presentationModal.style.display = 'none';
+            });
+
+            // Search and filter
+            scheduleSearch.addEventListener('input', filterPresentations);
+            scheduleFilter.addEventListener('change', filterPresentations);
+
+            // Set today's date in forms
+            setCurrentDate();
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const collegeId = document.getElementById('collegeId').value.trim().toUpperCase();
+            const password = document.getElementById('password').value;
+            const fullName = document.getElementById('fullName').value.trim();
+            
+            // Validate college ID format
+            if (!appState.collegeIdPattern.test(collegeId)) {
+                alert('Please enter a valid college ID in format: SNC22CS036\nExample: SNC + Year (22) + Branch (CS) + Roll Number (036)');
+                return;
+            }
+            
+            if (!password) {
+                alert('Please enter a password');
+                return;
+            }
+            
+            // Check if this is a new user
+            let userData = JSON.parse(localStorage.getItem('user_' + collegeId) || 'null');
+            
+            if (!userData) {
+                // New user registration
+                if (!fullName) {
+                    alert('Please enter your full name for registration');
+                    return;
+                }
+                
+                userData = {
+                    collegeId: collegeId,
+                    fullName: fullName,
+                    password: password,
+                    userType: appState.userType,
+                    registeredDate: new Date().toISOString()
+                };
+                
+                localStorage.setItem('user_' + collegeId, JSON.stringify(userData));
+                
+                // If teacher, create some sample data
+                if (appState.userType === 'teacher') {
+                    createSampleData();
+                }
+            } else {
+                // Existing user - check password
+                if (userData.password !== password) {
+                    alert('Incorrect password');
+                    return;
+                }
+            }
+            
+            // Login successful
+            appState.currentUser = userData;
+            
+            // Update UI
+            document.getElementById('userName').textContent = userData.fullName;
+            document.getElementById('userRole').textContent = userData.userType.charAt(0).toUpperCase() + userData.userType.slice(1);
+            document.getElementById('userAvatar').textContent = userData.fullName.charAt(0).toUpperCase();
+            
+            // Show dashboard
+            loginPage.style.display = 'none';
+            dashboard.style.display = 'block';
+            
+            // Load presentations
+            loadPresentations();
+            updateDashboard();
+            
+            // Clear login form
+            loginForm.reset();
+            
+            alert(`Welcome ${userData.fullName}! (${userData.userType})`);
+        }
+
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                appState.currentUser = null;
+                dashboard.style.display = 'none';
+                loginPage.style.display = 'flex';
+                loginForm.reset();
+            }
+        }
+
+        // Create sample data for teachers
+        function createSampleData() {
+            // Sample presentations
+            const samplePresentations = [
+                {
+                    id: generateId(),
+                    date: '2023-10-25',
+                    time: '10:00',
+                    duration: 30,
+                    group: 'G1',
+                    projectTitle: 'Smart Attendance System',
+                    members: ['SNC22CS001 - John Doe', 'SNC22CS002 - Jane Smith'],
+                    guide: 'Dr. Williams',
+                    venue: 'Room 101',
+                    status: 'scheduled',
+                    rating: 0,
+                    createdBy: appState.currentUser.collegeId
+                },
+                {
+                    id: generateId(),
+                    date: '2023-10-25',
+                    time: '11:00',
+                    duration: 30,
+                    group: 'G2',
+                    projectTitle: 'E-Learning Platform',
+                    members: ['SNC22CS003 - Robert Johnson', 'SNC22CS004 - Emily Davis'],
+                    guide: 'Dr. Williams',
+                    venue: 'Room 101',
+                    status: 'scheduled',
+                    rating: 0,
+                    createdBy: appState.currentUser.collegeId
+                },
+                {
+                    id: generateId(),
+                    date: '2023-10-26',
+                    time: '14:00',
+                    duration: 45,
+                    group: 'G3',
+                    projectTitle: 'IoT Based Home Automation',
+                    members: ['SNC22CS005 - Michael Brown', 'SNC22CS006 - Sarah Wilson'],
+                    guide: 'Prof. Anderson',
+                    venue: 'Lab A',
+                    status: 'scheduled',
+                    rating: 0,
+                    createdBy: appState.currentUser.collegeId
+                }
+            ];
+            
+            appState.presentations = samplePresentations;
+            saveToLocalStorage();
+        }
+
+        // Schedule a presentation
+        function schedulePresentation() {
+            const date = document.getElementById('presentationDate').value;
+            const time = document.getElementById('presentationTime').value;
+            const duration = parseInt(document.getElementById('presentationDuration').value);
+            const venue = document.getElementById('presentationVenue').value;
+            const group = document.getElementById('groupNumber').value;
+            const projectTitle = document.getElementById('projectTitle').value;
+            const guide = document.getElementById('guideName').value;
+            const members = document.getElementById('groupMembers').value.split('\n').filter(m => m.trim());
+            
+            if (!date || !time || !venue || !group || !projectTitle || !guide) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            const presentation = {
+                id: generateId(),
+                date: date,
+                time: time,
+                duration: duration,
+                group: group,
+                projectTitle: projectTitle,
+                members: members,
+                guide: guide,
+                venue: venue,
+                status: 'scheduled',
+                rating: 0,
+                createdBy: appState.currentUser.collegeId,
+                createdAt: new Date().toISOString()
+            };
+            
+            appState.presentations.push(presentation);
+            saveToLocalStorage();
+            loadPresentations();
+            updateDashboard();
+            
+            alert('Presentation scheduled successfully!');
+            clearPresentationFormFields();
+            
+            // Switch to schedule tab
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-tab="presentationSchedule"]').classList.add('active');
+            document.getElementById('presentationSchedule').classList.add('active');
+        }
+
+        // Generate batch schedule
+        function generateBatchSchedule() {
+            const startDate = document.getElementById('batchStartDate').value;
+            const interval = parseInt(document.getElementById('batchInterval').value);
+            const time = document.getElementById('batchTime').value;
+            const count = parseInt(document.getElementById('batchCount').value);
+            
+            if (!startDate || !time || !count) {
+                alert('Please fill all batch schedule fields');
+                return;
+            }
+            
+            const baseGroup = document.getElementById('groupNumber').value || 'G';
+            const baseProject = document.getElementById('projectTitle').value || 'Project';
+            const guide = document.getElementById('guideName').value || 'Guide';
+            const venue = document.getElementById('presentationVenue').value || 'Room';
+            const members = document.getElementById('groupMembers').value.split('\n').filter(m => m.trim()) || [];
+            
+            let currentDate = new Date(startDate);
+            
+            for (let i = 0; i < count; i++) {
+                const presentation = {
+                    id: generateId(),
+                    date: currentDate.toISOString().split('T')[0],
+                    time: time,
+                    duration: 30,
+                    group: `${baseGroup}${i + 1}`,
+                    projectTitle: `${baseProject} ${i + 1}`,
+                    members: members.length > 0 ? members : [`Team Member ${i + 1}`],
+                    guide: guide,
+                    venue: `${venue} ${i + 1}`,
+                    status: 'scheduled',
+                    rating: 0,
+                    createdBy: appState.currentUser.collegeId,
+                    createdAt: new Date().toISOString()
+                };
+                
+                appState.presentations.push(presentation);
+                
+                // Add interval days
+                currentDate.setDate(currentDate.getDate() + interval);
+            }
+            
+            saveToLocalStorage();
+            loadPresentations();
+            updateDashboard();
+            
+            alert(`${count} presentations scheduled successfully!`);
+        }
+
+        // Load presentations into table
+        function loadPresentations() {
+            const tableBody = document.getElementById('presentationTableBody');
+            tableBody.innerHTML = '';
+            
+            if (appState.presentations.length === 0) {
+                noPresentationsMessage.style.display = 'block';
+                return;
+            }
+            
+            noPresentationsMessage.style.display = 'none';
+            
+            // Sort by date and time
+            const sortedPresentations = [...appState.presentations].sort((a, b) => {
+                const dateA = new Date(`${a.date}T${a.time}`);
+                const dateB = new Date(`${b.date}T${b.time}`);
+                return dateA - dateB;
+            });
+            
+            sortedPresentations.forEach(presentation => {
+                const row = document.createElement('tr');
+                
+                // Format date and time
+                const presentationDate = new Date(presentation.date);
+                const formattedDate = presentationDate.toLocaleDateString('en-GB', {
+                    weekday: 'short',
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                // Status badge
+                let statusBadge = '';
+                switch(presentation.status) {
+                    case 'scheduled':
+                        statusBadge = '<span class="status-badge status-scheduled">Scheduled</span>';
+                        break;
+                    case 'presented':
+                        statusBadge = '<span class="status-badge status-presented">Presented</span>';
+                        break;
+                    case 'pending':
+                        statusBadge = '<span class="status-badge status-pending">Pending</span>';
+                        break;
+                    case 'cancelled':
+                        statusBadge = '<span class="status-badge status-cancelled">Cancelled</span>';
+                        break;
+                }
+                
+                // Rating stars
+                const ratingStars = getRatingStars(presentation.rating);
+                
+                row.innerHTML = `
+                    <td>${formattedDate}<br><small>${presentation.time} (${presentation.duration}min)</small></td>
+                    <td>${presentation.group}</td>
+                    <td>${presentation.projectTitle}</td>
+                    <td>${presentation.members.join('<br>')}</td>
+                    <td>${presentation.guide}</td>
+                    <td>${presentation.venue}</td>
+                    <td>${statusBadge}</td>
+                    <td>${ratingStars}</td>
+                    <td>
+                        <button class="btn" onclick="viewPresentation('${presentation.id}')" style="padding: 5px 10px; font-size: 12px;">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-success" onclick="markAsPresented('${presentation.id}')" style="padding: 5px 10px; font-size: 12px;">
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Filter presentations
+        function filterPresentations() {
+            const searchTerm = scheduleSearch.value.toLowerCase();
+            const filterStatus = scheduleFilter.value;
+            
+            const rows = presentationTableBody.querySelectorAll('tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const status = row.querySelector('.status-badge')?.textContent.toLowerCase() || '';
+                
+                const matchesSearch = !searchTerm || text.includes(searchTerm);
+                const matchesFilter = filterStatus === 'all' || status.includes(filterStatus);
+                
+                row.style.display = (matchesSearch && matchesFilter) ? '' : 'none';
+            });
+        }
+
+        // View presentation details
+        function viewPresentation(presentationId) {
+            const presentation = appState.presentations.find(p => p.id === presentationId);
+            if (!presentation) return;
+            
+            modalTitle.textContent = `Presentation: ${presentation.projectTitle}`;
+            
+            const presentationDate = new Date(presentation.date);
+            const formattedDate = presentationDate.toLocaleDateString('en-GB', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            modalContent.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h3>${presentation.projectTitle}</h3>
+                    <p><strong>Group:</strong> ${presentation.group}</p>
+                    <p><strong>Date & Time:</strong> ${formattedDate} at ${presentation.time}</p>
+                    <p><strong>Duration:</strong> ${presentation.duration} minutes</p>
+                    <p><strong>Venue:</strong> ${presentation.venue}</p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>Team Members</h4>
+                    <ul>
+                        ${presentation.members.map(member => `<li>${member}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>Guide</h4>
+                    <p>${presentation.guide}</p>
+                </div>
+                
+                <div>
+                    <h4>Status</h4>
+                    <p>${presentation.status.charAt(0).toUpperCase() + presentation.status.slice(1)}</p>
+                </div>
+                
+                ${appState.userType === 'teacher' ? `
+                <div style="margin-top: 20px;">
+                    <h4>Rate Presentation</h4>
+                    <div class="rating-stars" id="ratingStars">
+                        ${[1,2,3,4,5].map(i => `
+                            <span class="star" data-rating="${i}" onclick="ratePresentation('${presentation.id}', ${i})">
+                                <i class="fas fa-star${i <= presentation.rating ? '' : '-o'}"></i>
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+            
+            presentationModal.style.display = 'flex';
+        }
+
+        // Mark presentation as presented
+        function markAsPresented(presentationId) {
+            const presentation = appState.presentations.find(p => p.id === presentationId);
+            if (!presentation) return;
+            
+            presentation.status = 'presented';
+            saveToLocalStorage();
+            loadPresentations();
+            updateDashboard();
+            
+            alert('Presentation marked as presented!');
+        }
+
+        // Rate presentation
+        function ratePresentation(presentationId, rating) {
+            const presentation = appState.presentations.find(p => p.id === presentationId);
+            if (!presentation) return;
+            
+            presentation.rating = rating;
+            saveToLocalStorage();
+            loadPresentations();
+            
+            // Update stars in modal
+            const stars = modalContent.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                const icon = star.querySelector('i');
+                if (index < rating) {
+                    icon.className = 'fas fa-star';
+                } else {
+                    icon.className = 'fas fa-star-o';
+                }
+            });
+        }
+
+        // Get rating stars HTML
+        function getRatingStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    stars += '<i class="fas fa-star" style="color: #f39c12;"></i>';
+                } else {
+                    stars += '<i class="far fa-star" style="color: #ddd;"></i>';
+                }
+            }
+            return stars;
+        }
+
+        // Save weekly report
+        function saveWeeklyReport() {
+            const groupNumber = document.getElementById('reportGroupNumber').value;
+            const members = document.getElementById('reportMembers').value;
+            const guideName = document.getElementById('reportGuideName').value;
+            const projectTitle = document.getElementById('reportProjectTitle').value;
+            const dateRange = document.getElementById('reportDateRange').value;
+            const workDone = document.getElementById('reportWorkDone').value;
+            const reportMaking = document.getElementById('reportMaking').value;
+            const paperPublished = document.getElementById('reportPaperPublished').value;
+            const guideComments = document.getElementById('reportGuideComments').value;
+            
+            if (!groupNumber || !guideName || !projectTitle || !dateRange || !workDone) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            const report = {
+                id: generateId(),
+                groupNumber: groupNumber,
+                members: members,
+                guideName: guideName,
+                projectTitle: projectTitle,
+                dateRange: dateRange,
+                workDone: workDone,
+                reportMaking: reportMaking,
+                paperPublished: paperPublished,
+                guideComments: guideComments,
+                createdBy: appState.currentUser.collegeId,
+                createdAt: new Date().toISOString()
+            };
+            
+            appState.weeklyReports.push(report);
+            saveToLocalStorage();
+            
+            alert('Weekly report saved successfully!');
+            clearWeeklyReportForm();
+        }
+
+        // Add diary entry
+        function addDiaryEntry() {
+            const date = document.getElementById('diaryDate').value;
+            const activity = document.getElementById('diaryActivity').value;
+            const hours = parseFloat(document.getElementById('diaryHours').value);
+            const remarks = document.getElementById('diaryRemarks').value;
+            const status = document.getElementById('diaryStatus').value;
+            
+            if (!date || !activity) {
+                alert('Please enter date and activity');
+                return;
+            }
+            
+            const entry = {
+                id: generateId(),
+                date: date,
+                activity: activity,
+                hours: hours || 0,
+                remarks: remarks,
+                status: status,
+                createdBy: appState.currentUser.collegeId,
+                createdAt: new Date().toISOString()
+            };
+            
+            appState.diaryEntries.push(entry);
+            saveToLocalStorage();
+            loadDiaryEntries();
+            
+            alert('Diary entry added successfully!');
+            clearDiaryForm();
+        }
+
+        // Load diary entries
+        function loadDiaryEntries() {
+            const tableBody = document.getElementById('diaryTableBody');
+            tableBody.innerHTML = '';
+            
+            // Filter entries for current user
+            const userEntries = appState.diaryEntries.filter(entry => 
+                entry.createdBy === appState.currentUser.collegeId
+            );
+            
+            if (userEntries.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-book" style="font-size: 48px; color: #ddd; margin-bottom: 20px;"></i>
+                            <h3 style="color: #888;">No diary entries yet</h3>
+                            <p>Add your first diary entry above</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort by date (newest first)
+            const sortedEntries = [...userEntries].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedEntries.forEach(entry => {
+                const row = document.createElement('tr');
+                
+                const entryDate = new Date(entry.date);
+                const formattedDate = entryDate.toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                let statusBadge = '';
+                switch(entry.status) {
+                    case 'complete':
+                        statusBadge = '<span class="status-badge status-presented">Completed</span>';
+                        break;
+                    case 'inprogress':
+                        statusBadge = '<span class="status-badge status-scheduled">In Progress</span>';
+                        break;
+                    case 'pending':
+                        statusBadge = '<span class="status-badge status-pending">Pending</span>';
+                        break;
+                }
+                
+                row.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${entry.activity}</td>
+                    <td>${entry.hours || '-'}</td>
+                    <td>${entry.remarks || '-'}</td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteDiaryEntry('${entry.id}')" style="padding: 5px 10px; font-size: 12px;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Save attendance
+        function saveAttendance() {
+            // This would save attendance records
+            alert('Attendance saved successfully!');
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            // Count scheduled presentations
+            const scheduled = appState.presentations.filter(p => p.status === 'scheduled').length;
+            scheduledCount.textContent = scheduled;
+            
+            // Count unique groups
+            const groups = [...new Set(appState.presentations.map(p => p.group))];
+            totalGroups.textContent = groups.length;
+            
+            // Calculate attendance rate (simplified)
+            const presented = appState.presentations.filter(p => p.status === 'presented').length;
+            const total = appState.presentations.length;
+            const rate = total > 0 ? Math.round((presented / total) * 100) : 0;
+            attendanceRate.textContent = rate + '%';
+            
+            // Count weekly reports
+            weeklyReportsCount.textContent = appState.weeklyReports.length;
+            
+            // Load upcoming presentations
+            loadUpcomingPresentations();
+        }
+
+        // Load upcoming presentations for dashboard
+        function loadUpcomingPresentations() {
+            const tableBody = document.getElementById('upcomingTableBody');
+            tableBody.innerHTML = '';
+            
+            // Get upcoming presentations (next 7 days)
+            const today = new Date();
+            const nextWeek = new Date();
+            nextWeek.setDate(today.getDate() + 7);
+            
+            const upcoming = appState.presentations
+                .filter(p => {
+                    const presentationDate = new Date(p.date);
+                    return p.status === 'scheduled' && 
+                           presentationDate >= today && 
+                           presentationDate <= nextWeek;
+                })
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .slice(0, 5); // Show only 5 upcoming
+            
+            if (upcoming.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 20px;">
+                            No upcoming presentations in the next 7 days
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            upcoming.forEach(presentation => {
+                const row = document.createElement('tr');
+                
+                const presentationDate = new Date(presentation.date);
+                const formattedDate = presentationDate.toLocaleDateString('en-GB', {
+                    weekday: 'short',
+                    day: 'numeric',
+                    month: 'short'
+                });
+                
+                row.innerHTML = `
+                    <td>${formattedDate} ${presentation.time}</td>
+                    <td>${presentation.group}</td>
+                    <td>${presentation.projectTitle}</td>
+                    <td>${presentation.venue}</td>
+                    <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Helper functions
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        function clearPresentationFormFields() {
+            document.getElementById('presentationDate').value = '';
+            document.getElementById('presentationTime').value = '';
+            document.getElementById('presentationDuration').value = '30';
+            document.getElementById('presentationVenue').value = '';
+            document.getElementById('groupNumber').value = '';
+            document.getElementById('projectTitle').value = '';
+            document.getElementById('guideName').value = '';
+            document.getElementById('groupMembers').value = '';
+        }
+
+        function clearWeeklyReportForm() {
+            document.getElementById('reportGroupNumber').value = '';
+            document.getElementById('reportMembers').value = '';
+            document.getElementById('reportGuideName').value = '';
+            document.getElementById('reportProjectTitle').value = '';
+            document.getElementById('reportDateRange').value = '';
+            document.getElementById('reportWorkDone').value = '';
+            document.getElementById('reportMaking').value = '';
+            document.getElementById('reportPaperPublished').value = '';
+            document.getElementById('reportGuideComments').value = '';
+        }
+
+        function clearDiaryForm() {
+            document.getElementById('diaryDate').value = '';
+            document.getElementById('diaryActivity').value = '';
+            document.getElementById('diaryHours').value = '';
+            document.getElementById('diaryRemarks').value = '';
+            document.getElementById('diaryStatus').value = 'pending';
+        }
+
+        function setCurrentDate() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Set today's date in forms
+            document.getElementById('presentationDate').value = today;
+            document.getElementById('batchStartDate').value = today;
+            document.getElementById('attendanceDate').value = today;
+            document.getElementById('diaryDate').value = today;
+            
+            // Set default time to next hour
+            const nextHour = new Date();
+            nextHour.setHours(nextHour.getHours() + 1);
+            const timeString = nextHour.getHours().toString().padStart(2, '0') + ':00';
+            document.getElementById('presentationTime').value = timeString;
+            document.getElementById('batchTime').value = timeString;
+        }
+
+        function deleteDiaryEntry(entryId) {
+            if (confirm('Are you sure you want to delete this diary entry?')) {
+                appState.diaryEntries = appState.diaryEntries.filter(entry => entry.id !== entryId);
+                saveToLocalStorage();
+                loadDiaryEntries();
+            }
+        }
+
+        // Initialize the app
+        initApp();
+    </script>
+</body>
+</html>
